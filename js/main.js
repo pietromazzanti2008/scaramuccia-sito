@@ -31,11 +31,36 @@ window.addEventListener("load", () => {
 
 setInterval(prossima, INTERVALLO_SLIDE);
 
-// ---- Foto dei piatti mancanti: lasciamo lo sfondo color crema ----
-document.querySelectorAll(".dish__photo img").forEach((img) => {
-  const nascondi = () => { img.style.visibility = "hidden"; };
-  if (img.complete && img.naturalWidth === 0) nascondi();
-  else img.addEventListener("error", nascondi);
+// ---- Menu: i pulsanti mostrano una sezione alla volta ----
+const tabs = Array.from(document.querySelectorAll(".menu-tabs [role=tab]"));
+
+function apriSezione(tab) {
+  tabs.forEach((t) => {
+    const attivo = t === tab;
+    t.setAttribute("aria-selected", attivo);
+    t.tabIndex = attivo ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !attivo;
+  });
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => apriSezione(tab));
+  // frecce della tastiera per passare da una sezione all'altra
+  tab.addEventListener("keydown", (ev) => {
+    const passo = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+    if (!passo) return;
+    const prossimo = tabs[(i + passo + tabs.length) % tabs.length];
+    apriSezione(prossimo);
+    prossimo.focus();
+  });
+});
+if (tabs.length) apriSezione(tabs[0]);
+
+// ---- Foto dei piatti mancanti: il piatto resta, la foto sparisce ----
+document.querySelectorAll(".menu-item img").forEach((img) => {
+  const togli = () => img.remove();
+  if (img.complete && img.naturalWidth === 0) togli();
+  else img.addEventListener("error", togli);
 });
 
 // ---- Evidenzia il giorno di oggi negli orari ----

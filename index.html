@@ -59,135 +59,427 @@
         <h2 class="section__title">Il menu</h2>
 
         <!--
-          PIATTI IN EVIDENZA (con foto)
-          Metti le foto in img/menu/ con il nome indicato in ogni src.
-          Per cambiare piatto: cambia foto, nome, descrizione e prezzo.
+          MENU A SEZIONI
+          Ogni pulsante qui sotto apre la sezione con lo stesso nome.
+          Per cambiare un piatto: modifica nome (h4), descrizione (p) e prezzo.
+          Le foto vanno in img/menu/ con il nome scritto in ogni src.
+          Se una foto manca, il piatto si vede lo stesso, solo senza foto.
         -->
-        <div class="dishes">
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/cappelletti.jpg" alt="Cappelletti in brodo di cappone" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Cappelletti in brodo di cappone</h3>
-              <p>La tradizione reggiana nel piatto, come la faceva la nonna.</p>
-              <span class="dish__price">€ 16</span>
-            </div>
-          </article>
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/tortelloni.jpg" alt="Tortelloni di zucca" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Tortelloni di zucca al burro</h3>
-              <p>Pasta fresca tirata a mano e ripieno dolce di zucca.</p>
-              <span class="dish__price">€ 12</span>
-            </div>
-          </article>
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/tagliatelle.jpg" alt="Tagliatelle al ragù" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Tagliatelle al ragù di carne</h3>
-              <p>Ragù cotto lentamente, come vuole la ricetta emiliana.</p>
-              <span class="dish__price">€ 13</span>
-            </div>
-          </article>
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/guanciale.jpg" alt="Guanciale di maiale arrosto" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Guanciale arrosto con cipolline borettane</h3>
-              <p>Morbido, arrostito a lungo, con le cipolline di Boretto.</p>
-              <span class="dish__price">€ 18</span>
-            </div>
-          </article>
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/tartare.jpg" alt="Tartare di fassona" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Tartare di fassona piemontese</h3>
-              <p>Carne di fassona battuta al coltello.</p>
-              <span class="dish__price">€ 20</span>
-            </div>
-          </article>
-          <article class="dish">
-            <div class="dish__photo"><img src="img/menu/crudo.jpg" alt="Crudo di Parma e Parmigiano Reggiano" loading="lazy"></div>
-            <div class="dish__body">
-              <h3>Crudo di Parma 24 mesi e Parmigiano 30 mesi</h3>
-              <p>Due eccellenze del territorio, una accanto all'altra.</p>
-              <span class="dish__price">€ 12</span>
-            </div>
-          </article>
+        <!-- Pulsanti delle sezioni del menu -->
+        <div class="menu-tabs" role="tablist" aria-label="Sezioni del menu">
+          <button type="button" role="tab" id="tab-antipasti" aria-controls="menu-antipasti" aria-selected="true">Antipasti</button>
+          <button type="button" role="tab" id="tab-primi" aria-controls="menu-primi" aria-selected="false">Primi</button>
+          <button type="button" role="tab" id="tab-secondi" aria-controls="menu-secondi" aria-selected="false">Secondi</button>
+          <button type="button" role="tab" id="tab-contorni" aria-controls="menu-contorni" aria-selected="false">Contorni</button>
+          <button type="button" role="tab" id="tab-dolci" aria-controls="menu-dolci" aria-selected="false">Dolci</button>
+          <button type="button" role="tab" id="tab-vini" aria-controls="menu-vini" aria-selected="false">Vini</button>
+          <button type="button" role="tab" id="tab-bevande" aria-controls="menu-bevande" aria-selected="false">Bevande</button>
         </div>
 
-        <!-- MENU COMPLETO (elenco senza foto, si apre cliccando) -->
-        <details class="fullmenu">
-          <summary>Vedi il menu completo</summary>
-          <div class="fullmenu__grid">
-            <div class="fullmenu__group">
-              <h3>Antipasti</h3>
-              <ul>
-                <li><span>Flan di zucchine con fonduta di gorgonzola</span><b>12</b></li>
-                <li><span>Tris di crostini</span><b>9</b></li>
-                <li><span>Tortino di patate con spuma di mortadella</span><b>12</b></li>
-                <li><span>Crudo di Parma 24 mesi e Parmigiano Reggiano 30 mesi</span><b>12</b></li>
-              </ul>
-            </div>
-            <div class="fullmenu__group">
-              <h3>Cappelletti</h3>
-              <ul>
-                <li><span>In brodo di cappone</span><b>16</b></li>
-                <li><span>In brodo di cappone con lambrusco</span><b>17</b></li>
-                <li><span>Alla panna</span><b>14</b></li>
-                <li><span>Verdi con panna, Parmigiano 30 mesi e aceto balsamico</span><b>17</b></li>
-                <li><span>In crema di Parmigiano</span><b>18</b></li>
-              </ul>
-            </div>
-            <div class="fullmenu__group">
-              <h3>Tortelloni</h3>
-              <ul>
-                <li><span>Ricotta e spinaci burro e salvia</span><b>12</b></li>
-                <li><span>Ricotta e spinaci al ragù di carne o di salsiccia</span><b>13</b></li>
-                <li><span>Ricotta e spinaci al soffritto reggiano</span><b>12</b></li>
-                <li><span>Mortadella e ricotta con panna e pistacchio</span><b>15</b></li>
-                <li><span>Zucca al burro</span><b>12</b></li>
-                <li><span>Zucca al ragù di carne o di salsiccia</span><b>13</b></li>
-                <li><span>Zucca al soffritto reggiano</span><b>12</b></li>
-              </ul>
-            </div>
-            <div class="fullmenu__group">
-              <h3>La nostra pasta</h3>
-              <ul>
-                <li><span>Gnocchetti gorgonzola e noci</span><b>12</b></li>
-                <li><span>Gnocchetti al ragù di carne</span><b>12</b></li>
-                <li><span>Tagliatelle al ragù di carne</span><b>13</b></li>
-                <li><span>Tagliatelle al ragù bianco</span><b>13</b></li>
-              </ul>
-            </div>
-            <div class="fullmenu__group">
-              <h3>Secondi</h3>
-              <ul>
-                <li><span>Tagliata di bovino con sale nero</span><b>17</b></li>
-                <li><span>Tartare di fassona piemontese</span><b>20</b></li>
-                <li><span>Carpaccio di bue affumicato</span><b>15</b></li>
-                <li><span>Cotechino in salsa verde</span><b>12</b></li>
-                <li><span>Guanciale di maiale arrosto con cipolline borettane</span><b>18</b></li>
-                <li><span>Tagliata di pollo su letto d'insalata</span><b>12</b></li>
-                <li><span>Polpettine al sugo di pomodoro secco</span><b>14</b></li>
-                <li><span>Whiteburger di cotechino, salsa verde e cipolle caramellate</span><b>13</b></li>
-                <li><span>Blackburger con tartare di fassona, cipolla e aceto balsamico</span><b>16</b></li>
-              </ul>
-            </div>
-            <div class="fullmenu__group">
-              <h3>Vellutate e contorni</h3>
-              <ul>
-                <li><span>Vellutata con prodotti di stagione</span><b>14</b></li>
-                <li><span>Carpaccio di zucchine con pinoli tostati</span><b>8</b></li>
-                <li><span>Contorno "La Scaramuccia"</span><b>10</b></li>
-                <li><span>Cipolline borettane in agrodolce</span><b>5</b></li>
-                <li><span>Verdure grigliate</span><b>6</b></li>
-                <li><span>Insalata mista</span><b>6</b></li>
-                <li><span>Insalata verde</span><b>4</b></li>
-                <li><span>Patate fritte</span><b>6</b></li>
-              </ul>
-            </div>
+        <!-- ===== ANTIPASTI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-antipasti" aria-labelledby="tab-antipasti">
+          <div class="menu-group">
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/tortino-patate.jpg" alt="Tortino di patate con spuma di mortadella" loading="lazy">
+                <div class="menu-item__text"><h4>Tortino di patate con spuma di mortadella</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/flan-zucchine.jpg" alt="Flan di zucchine con fonduta di gorgonzola" loading="lazy">
+                <div class="menu-item__text"><h4>Flan di zucchine con fonduta di gorgonzola</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tris-crostini.jpg" alt="Tris di crostini di pane" loading="lazy">
+                <div class="menu-item__text"><h4>Tris di crostini di pane</h4><p>Maionese agliata e acciughe del Cantabrico · cipolla caramellata · pomodorini e aglio tritato</p></div>
+                <span class="menu-item__price">9,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/crudo-parmigiano.jpg" alt="Crudo di Parma 24 mesi e Parmigiano Reggiano 30 mesi" loading="lazy">
+                <div class="menu-item__text"><h4>Crudo di Parma 24 mesi e Parmigiano Reggiano 30 mesi</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+            </ul>
           </div>
-          <p class="fullmenu__note">Menu degustazione "La terra tra le mani" € 50 a persona · Dolci della casa · Prezzi in euro, il menu può variare con le stagioni.</p>
-        </details>
+        </div>
+
+        <!-- ===== PRIMI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-primi" aria-labelledby="tab-primi" hidden>
+          <div class="menu-group">
+            <h3>Cappelletti</h3>
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/cappelletti-brodo.jpg" alt="Cappelletti in brodo di cappone" loading="lazy">
+                <div class="menu-item__text"><h4>Cappelletti in brodo di cappone</h4></div>
+                <span class="menu-item__price">16,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cappelletti-brodo-lambrusco.jpg" alt="Cappelletti in brodo di cappone con Lambrusco" loading="lazy">
+                <div class="menu-item__text"><h4>Cappelletti in brodo di cappone con Lambrusco</h4></div>
+                <span class="menu-item__price">17,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cappelletti-panna.jpg" alt="Cappelletti alla panna" loading="lazy">
+                <div class="menu-item__text"><h4>Cappelletti alla panna</h4></div>
+                <span class="menu-item__price">14,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cappelletti-crema-parmigiano.jpg" alt="Cappelletti in crema di Parmigiano" loading="lazy">
+                <div class="menu-item__text"><h4>Cappelletti in crema di Parmigiano</h4></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cappelletti-verdi.jpg" alt="Cappelletti verdi" loading="lazy">
+                <div class="menu-item__text"><h4>Cappelletti verdi</h4><p>Con panna, scaglie di Parmigiano 30 mesi e aceto balsamico</p></div>
+                <span class="menu-item__price">17,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Tortelloni</h3>
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-burro-salvia.jpg" alt="Tortelloni di ricotta e spinaci al burro e salvia" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di ricotta e spinaci al burro e salvia</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-soffritto.jpg" alt="Tortelloni di ricotta e spinaci al soffritto reggiano" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di ricotta e spinaci al soffritto reggiano</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-ragu-carne.jpg" alt="Tortelloni di ricotta e spinaci al ragù di carne" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di ricotta e spinaci al ragù di carne</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-ragu-salsiccia.jpg" alt="Tortelloni di ricotta e spinaci al ragù di salsiccia" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di ricotta e spinaci al ragù di salsiccia</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-zucca-soffritto.jpg" alt="Tortelloni di zucca al soffritto reggiano" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di zucca al soffritto reggiano</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-zucca-ragu-carne.jpg" alt="Tortelloni di zucca al ragù di carne" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di zucca al ragù di carne</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-zucca-ragu-salsiccia.jpg" alt="Tortelloni di zucca al ragù di salsiccia" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di zucca al ragù di salsiccia</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tortelloni-mortadella.jpg" alt="Tortelloni di mortadella e ricotta" loading="lazy">
+                <div class="menu-item__text"><h4>Tortelloni di mortadella e ricotta</h4><p>Con panna e pistacchio</p></div>
+                <span class="menu-item__price">15,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>La nostra pasta</h3>
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/tagliatelle-ragu-carne.jpg" alt="Tagliatelle al ragù di carne" loading="lazy">
+                <div class="menu-item__text"><h4>Tagliatelle al ragù di carne</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tagliatelle-ragu-bianco.jpg" alt="Tagliatelle al ragù bianco" loading="lazy">
+                <div class="menu-item__text"><h4>Tagliatelle al ragù bianco</h4></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/gnocchetti-ragu.jpg" alt="Gnocchetti al ragù di carne" loading="lazy">
+                <div class="menu-item__text"><h4>Gnocchetti al ragù di carne</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/gnocchetti-gorgonzola.jpg" alt="Gnocchetti gorgonzola e noci" loading="lazy">
+                <div class="menu-item__text"><h4>Gnocchetti gorgonzola e noci</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Vellutata</h3>
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/vellutata.jpg" alt="Vellutata con prodotti di stagione" loading="lazy">
+                <div class="menu-item__text"><h4>Vellutata con prodotti di stagione</h4><p>Chiedi al personale la proposta del giorno</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== SECONDI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-secondi" aria-labelledby="tab-secondi" hidden>
+          <div class="menu-group">
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/tartare-fassona.jpg" alt="Tartare di fassona piemontese con salse" loading="lazy">
+                <div class="menu-item__text"><h4>Tartare di fassona piemontese con salse</h4></div>
+                <span class="menu-item__price">20,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tagliata-bovino.jpg" alt="Tagliata di bovino servita con sale nero" loading="lazy">
+                <div class="menu-item__text"><h4>Tagliata di bovino servita con sale nero</h4></div>
+                <span class="menu-item__price">17,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/guancialino.jpg" alt="Guancialino di maiale arrosto con cipolline borettane" loading="lazy">
+                <div class="menu-item__text"><h4>Guancialino di maiale arrosto con cipolline borettane</h4></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/carpaccio-bue.jpg" alt="Carpaccio di bue affumicato" loading="lazy">
+                <div class="menu-item__text"><h4>Carpaccio di bue affumicato</h4></div>
+                <span class="menu-item__price">15,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/polpette.jpg" alt="Polpette fritte su salsa di pomodori secchi" loading="lazy">
+                <div class="menu-item__text"><h4>Polpette fritte su salsa di pomodori secchi</h4></div>
+                <span class="menu-item__price">14,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/blackburger.jpg" alt="Blackburger con tartare di fassona" loading="lazy">
+                <div class="menu-item__text"><h4>Blackburger con tartare di fassona</h4><p>Cipolla e aceto balsamico</p></div>
+                <span class="menu-item__price">16,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/whiteburger.jpg" alt="Whiteburger di cotechino" loading="lazy">
+                <div class="menu-item__text"><h4>Whiteburger di cotechino</h4><p>Salsa verde e cipolle caramellate</p></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cotechino.jpg" alt="Cotechino in salsa verde" loading="lazy">
+                <div class="menu-item__text"><h4>Cotechino in salsa verde</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/tagliata-pollo.jpg" alt="Tagliata di pollo su letto d&#x27;insalata" loading="lazy">
+                <div class="menu-item__text"><h4>Tagliata di pollo su letto d&#x27;insalata</h4></div>
+                <span class="menu-item__price">12,00 €</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== CONTORNI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-contorni" aria-labelledby="tab-contorni" hidden>
+          <div class="menu-group">
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/contorno-scaramuccia.jpg" alt="La Scaramuccia" loading="lazy">
+                <div class="menu-item__text"><h4>La Scaramuccia</h4><p>Tonno, fagioli e cipolla</p></div>
+                <span class="menu-item__price">10,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/carpaccio-zucchine.jpg" alt="Carpaccio di zucchine all&#x27;olio con pinoli tostati" loading="lazy">
+                <div class="menu-item__text"><h4>Carpaccio di zucchine all&#x27;olio con pinoli tostati</h4></div>
+                <span class="menu-item__price">8,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/verdure-grigliate.jpg" alt="Verdure grigliate" loading="lazy">
+                <div class="menu-item__text"><h4>Verdure grigliate</h4><p>Zucchine e melanzane</p></div>
+                <span class="menu-item__price">6,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/patate-fritte.jpg" alt="Patate fritte con salse" loading="lazy">
+                <div class="menu-item__text"><h4>Patate fritte con salse</h4></div>
+                <span class="menu-item__price">6,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/insalata-mista.jpg" alt="Insalata mista" loading="lazy">
+                <div class="menu-item__text"><h4>Insalata mista</h4><p>Insalata, pomodorini e carote</p></div>
+                <span class="menu-item__price">6,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/cipolline.jpg" alt="Cipolline borettane in agrodolce" loading="lazy">
+                <div class="menu-item__text"><h4>Cipolline borettane in agrodolce</h4></div>
+                <span class="menu-item__price">5,00 €</span>
+              </li>
+              <li class="menu-item">
+                <img src="img/menu/insalata-verde.jpg" alt="Insalata verde" loading="lazy">
+                <div class="menu-item__text"><h4>Insalata verde</h4></div>
+                <span class="menu-item__price">4,00 €</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== DOLCI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-dolci" aria-labelledby="tab-dolci" hidden>
+          <div class="menu-group">
+            <ul class="menu-list menu-list--foto">
+              <li class="menu-item">
+                <img src="img/menu/dolci.jpg" alt="Dolci della casa" loading="lazy">
+                <div class="menu-item__text"><h4>Dolci della casa</h4><p>Proposti ogni giorno: chiedi al personale</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== VINI ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-vini" aria-labelledby="tab-vini" hidden>
+          <div class="menu-group">
+            <h3>Rossi fermi</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>San Vito</h4><p>Soc. Agricola Poggiolato</p></div>
+                <span class="menu-item__price">23,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Toscana Rosso</h4><p>Soc. Agricola Poggiolato</p></div>
+                <span class="menu-item__price">21,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Le Focaie · Maremma Toscana DOC</h4><p>Az. Rocca di Montemassi</p></div>
+                <span class="menu-item__price">20,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Lagrein · Südtirol DOC</h4><p>Az. H. Lun</p></div>
+                <span class="menu-item__price">22,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Valpolicella Classico DOC</h4><p>Az. Domini Veneti</p></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Primitivo del Salento IGT</h4><p>Az. Feudo Monaci</p></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Chianti DOC</h4><p>Fattorie Melini</p></div>
+                <span class="menu-item__price">17,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Rossi e rosati frizzanti</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Lambrusco Ottocento Nero</h4><p>Az. Albinea Canali</p></div>
+                <span class="menu-item__price">14,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Lambrusco Canali Biologico 1936</h4><p>Az. Albinea Canali</p></div>
+                <span class="menu-item__price">13,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Spumante rosato Laude Extra Dry</h4><p>Az. Agricola Fito</p></div>
+                <span class="menu-item__price">20,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Bianchi fermi</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Lugana DOC</h4><p>Az. Colli Vaibò</p></div>
+                <span class="menu-item__price">20,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Sauvignon biologico</h4><p>Az. Agricola Elio</p></div>
+                <span class="menu-item__price">19,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Grillo · Sicilia DOC</h4><p>Tenute Orestiadi Gibellina</p></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Pecorino Scuderie Ducali</h4><p>Az. Centorame</p></div>
+                <span class="menu-item__price">18,00 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Bianchi frizzanti</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Prosecco Asolo Superiore Extra Brut Onora</h4><p>Az. San Giorgio</p></div>
+                <span class="menu-item__price">17,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Prosecco Millesimato Conca d&#x27;Oro</h4><p>Az. Fattoria Conca d&#x27;Oro</p></div>
+                <span class="menu-item__price">16,00 €</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== BEVANDE ===== -->
+        <div class="menu-panel" role="tabpanel" id="menu-bevande" aria-labelledby="tab-bevande" hidden>
+          <div class="menu-group">
+            <h3>Bibite e caffè</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Acqua 1 l</h4></div>
+                <span class="menu-item__price">3,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Coca-Cola 0,33 l</h4></div>
+                <span class="menu-item__price">3,50 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Coca-Cola Zero 0,33 l</h4></div>
+                <span class="menu-item__price">3,50 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Fanta</h4></div>
+                <span class="menu-item__price">3,50 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Caffè</h4></div>
+                <span class="menu-item__price">2,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Caffè corretto</h4></div>
+                <span class="menu-item__price">2,50 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <h3>Distillati e liquori</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Rum Zacapa 23 anni</h4></div>
+                <span class="menu-item__price">8,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Rum Diplomático</h4></div>
+                <span class="menu-item__price">6,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Rum Don Papa</h4></div>
+                <span class="menu-item__price">6,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Whisky Nikka</h4></div>
+                <span class="menu-item__price">8,00 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Grappa bianca</h4></div>
+                <span class="menu-item__price">4,50 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Grappa barricata</h4></div>
+                <span class="menu-item__price">4,50 €</span>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__text"><h4>Amari</h4></div>
+                <span class="menu-item__price">3,50 €</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="menu-note">Prezzi in euro. Il menu può variare con le stagioni: chiedi al personale per allergeni e piatti del giorno.</p>
       </div>
     </section>
 
