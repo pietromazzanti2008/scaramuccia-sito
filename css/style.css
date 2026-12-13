@@ -160,80 +160,90 @@ a { color: var(--lambrusco); }
   color: var(--lambrusco);
 }
 
-/* ---------------- MENU: piatti con foto ---------------- */
-.dishes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.dish {
-  background: #fff;
-  border-radius: var(--raggio);
-  overflow: hidden;
-  box-shadow: var(--ombra);
+/* ---------------- MENU: pulsanti delle sezioni ---------------- */
+.menu-tabs {
   display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
 }
-.dish:hover { transform: translateY(-4px); }
-
-.dish__photo {
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, var(--crema-scura), #e4d6c1);
-  overflow: hidden;
-}
-.dish__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.dish:hover .dish__photo img { transform: scale(1.05); }
-
-.dish__body { padding: 1.2rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
-.dish__body h3 { margin: 0 0 0.4rem; font-family: var(--font-titoli); font-size: 1.3rem; line-height: 1.25; }
-.dish__body p { margin: 0 0 1rem; color: var(--grigio); font-size: 0.95rem; flex: 1; }
-.dish__price { font-weight: 600; color: var(--lambrusco); }
-
-/* ---------------- MENU completo ---------------- */
-.fullmenu {
-  margin-top: 2.5rem;
-  background: #fff;
-  border-radius: var(--raggio);
-  box-shadow: var(--ombra);
-}
-.fullmenu summary {
-  cursor: pointer;
-  padding: 1.2rem 1.5rem;
+.menu-tabs button {
+  font: inherit;
   font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  border: 2px solid var(--lambrusco);
+  background: transparent;
+  color: var(--lambrusco);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.menu-tabs button:hover { background: var(--crema-scura); }
+.menu-tabs button[aria-selected="true"] { background: var(--lambrusco); color: #fff; }
+.menu-tabs button:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+/* ---------------- MENU: sezioni ---------------- */
+.menu-panel { animation: comparsa 0.35s ease; }
+.menu-panel[hidden] { display: none; }
+@keyframes comparsa { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.menu-group + .menu-group { margin-top: 2.5rem; }
+.menu-group h3 {
+  font-family: var(--font-titoli);
+  font-size: 1.6rem;
   color: var(--lambrusco);
   text-align: center;
-  list-style: none;
+  margin: 0 0 1.2rem;
 }
-.fullmenu summary::-webkit-details-marker { display: none; }
-.fullmenu summary::after { content: " ▾"; }
-.fullmenu[open] summary::after { content: " ▴"; }
+.menu-group h3::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--oro);
+  margin: 0.4rem auto 0;
+}
 
-.fullmenu__grid {
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem 3rem;
-  padding: 0.5rem 2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 0.2rem 3rem;
 }
-.fullmenu__group h3 {
-  font-family: var(--font-titoli);
-  color: var(--lambrusco);
-  border-bottom: 1px solid var(--oro);
-  padding-bottom: 0.3rem;
-  margin: 0 0 0.6rem;
-}
-.fullmenu__group ul { list-style: none; margin: 0; padding: 0; }
-.fullmenu__group li {
+.menu-list--foto { gap: 1rem 1.5rem; }
+
+.menu-item {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  padding: 0.35rem 0;
-  font-size: 0.95rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed #dccfbb;
 }
-.fullmenu__group li b { font-weight: 600; white-space: nowrap; }
-.fullmenu__group li b::before { content: "€ "; font-weight: 400; color: var(--grigio); }
-.fullmenu__note { text-align: center; color: var(--grigio); font-size: 0.85rem; padding: 0 1.5rem 1.5rem; margin: 0; }
+.menu-list--foto .menu-item {
+  background: #fff;
+  border: 0;
+  border-radius: var(--raggio);
+  box-shadow: 0 4px 16px rgba(43, 36, 34, 0.08);
+  padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+}
+.menu-item img {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--crema-scura);
+}
+.menu-item__text { flex: 1; }
+.menu-item h4 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.menu-item p { margin: 0.2rem 0 0; color: var(--grigio); font-size: 0.88rem; line-height: 1.4; }
+.menu-item__price { font-weight: 600; color: var(--lambrusco); white-space: nowrap; }
+
+.menu-note { text-align: center; color: var(--grigio); font-size: 0.85rem; margin: 2.5rem 0 0; }
 
 /* ---------------- MAPPA + ORARI affiancati ---------------- */
 .visit {
@@ -291,7 +301,8 @@ a { color: var(--lambrusco); }
 @media (max-width: 520px) {
   .btn { width: 100%; }
   .section { padding: 3.5rem 0; }
-  .fullmenu__grid { padding: 0.5rem 1.2rem 1rem; }
+  .menu-item img { width: 72px; height: 72px; }
+  .menu-tabs button { padding: 0.5rem 1rem; font-size: 0.9rem; }
 }
 
 /* chi ha chiesto meno animazioni nel sistema operativo */
