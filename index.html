@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Scaramuccia · Cucina emiliana a Veggia (RE)</title>
+  <meta name="description" content="La Scaramuccia, ristorante di cucina emiliana a Veggia di Casalgrande (Reggio Emilia). Cappelletti, tortelloni, tagliatelle e secondi della tradizione. Prenota un tavolo.">
+
+  <!-- Font: Playfair Display per i titoli, Inter per il testo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HERO: nome + foto che scorrono (primi 2/5 della pagina) ============ -->
+  <header class="hero">
+    <!--
+      FOTO DELLO SLIDESHOW
+      Metti le foto in img/slideshow/ chiamandole 01.jpg, 02.jpg, 03.jpg ...
+      Per aggiungerne una, copia una riga <img> e cambia il numero.
+    -->
+    <div class="hero__slides" aria-hidden="true">
+      <img src="img/slideshow/01.jpg" alt="" class="is-active">
+      <img src="img/slideshow/02.jpg" alt="">
+      <img src="img/slideshow/03.jpg" alt="">
+      <img src="img/slideshow/04.jpg" alt="">
+      <img src="img/slideshow/05.jpg" alt="">
+      <img src="img/slideshow/06.jpg" alt="">
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <p class="hero__kicker">Cucina emiliana · Veggia (RE)</p>
+      <h1 class="hero__title">La Scaramuccia</h1>
+    </div>
+  </header>
+
+  <!-- ============ PULSANTI: Chiama e Prenota ============ -->
+  <section class="cta" aria-label="Contatti rapidi">
+    <a class="btn btn--primary" href="tel:+393319452588">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      Chiama
+    </a>
+    <a class="btn btn--secondary" href="https://www.thefork.it/ristorante/la-scaramuccia-r718377" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM7 12h5v5H7z"/></svg>
+      Prenota un tavolo
+    </a>
+  </section>
+
+  <main>
+
+    <!-- ============ MENU ============ -->
+    <section class="section" id="menu">
+      <div class="container">
+        <p class="section__kicker">Dalla nostra cucina</p>
+        <h2 class="section__title">Il menu</h2>
+
+        <!--
+          PIATTI IN EVIDENZA (con foto)
+          Metti le foto in img/menu/ con il nome indicato in ogni src.
+          Per cambiare piatto: cambia foto, nome, descrizione e prezzo.
+        -->
+        <div class="dishes">
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/cappelletti.jpg" alt="Cappelletti in brodo di cappone" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Cappelletti in brodo di cappone</h3>
+              <p>La tradizione reggiana nel piatto, come la faceva la nonna.</p>
+              <span class="dish__price">€ 16</span>
+            </div>
+          </article>
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/tortelloni.jpg" alt="Tortelloni di zucca" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Tortelloni di zucca al burro</h3>
+              <p>Pasta fresca tirata a mano e ripieno dolce di zucca.</p>
+              <span class="dish__price">€ 12</span>
+            </div>
+          </article>
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/tagliatelle.jpg" alt="Tagliatelle al ragù" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Tagliatelle al ragù di carne</h3>
+              <p>Ragù cotto lentamente, come vuole la ricetta emiliana.</p>
+              <span class="dish__price">€ 13</span>
+            </div>
+          </article>
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/guanciale.jpg" alt="Guanciale di maiale arrosto" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Guanciale arrosto con cipolline borettane</h3>
+              <p>Morbido, arrostito a lungo, con le cipolline di Boretto.</p>
+              <span class="dish__price">€ 18</span>
+            </div>
+          </article>
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/tartare.jpg" alt="Tartare di fassona" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Tartare di fassona piemontese</h3>
+              <p>Carne di fassona battuta al coltello.</p>
+              <span class="dish__price">€ 20</span>
+            </div>
+          </article>
+          <article class="dish">
+            <div class="dish__photo"><img src="img/menu/crudo.jpg" alt="Crudo di Parma e Parmigiano Reggiano" loading="lazy"></div>
+            <div class="dish__body">
+              <h3>Crudo di Parma 24 mesi e Parmigiano 30 mesi</h3>
+              <p>Due eccellenze del territorio, una accanto all'altra.</p>
+              <span class="dish__price">€ 12</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- MENU COMPLETO (elenco senza foto, si apre cliccando) -->
+        <details class="fullmenu">
+          <summary>Vedi il menu completo</summary>
+          <div class="fullmenu__grid">
+            <div class="fullmenu__group">
+              <h3>Antipasti</h3>
+              <ul>
+                <li><span>Flan di zucchine con fonduta di gorgonzola</span><b>12</b></li>
+                <li><span>Tris di crostini</span><b>9</b></li>
+                <li><span>Tortino di patate con spuma di mortadella</span><b>12</b></li>
+                <li><span>Crudo di Parma 24 mesi e Parmigiano Reggiano 30 mesi</span><b>12</b></li>
+              </ul>
+            </div>
+            <div class="fullmenu__group">
+              <h3>Cappelletti</h3>
+              <ul>
+                <li><span>In brodo di cappone</span><b>16</b></li>
+                <li><span>In brodo di cappone con lambrusco</span><b>17</b></li>
+                <li><span>Alla panna</span><b>14</b></li>
+                <li><span>Verdi con panna, Parmigiano 30 mesi e aceto balsamico</span><b>17</b></li>
+                <li><span>In crema di Parmigiano</span><b>18</b></li>
+              </ul>
+            </div>
+            <div class="fullmenu__group">
+              <h3>Tortelloni</h3>
+              <ul>
+                <li><span>Ricotta e spinaci burro e salvia</span><b>12</b></li>
+                <li><span>Ricotta e spinaci al ragù di carne o di salsiccia</span><b>13</b></li>
+                <li><span>Ricotta e spinaci al soffritto reggiano</span><b>12</b></li>
+                <li><span>Mortadella e ricotta con panna e pistacchio</span><b>15</b></li>
+                <li><span>Zucca al burro</span><b>12</b></li>
+                <li><span>Zucca al ragù di carne o di salsiccia</span><b>13</b></li>
+                <li><span>Zucca al soffritto reggiano</span><b>12</b></li>
+              </ul>
+            </div>
+            <div class="fullmenu__group">
+              <h3>La nostra pasta</h3>
+              <ul>
+                <li><span>Gnocchetti gorgonzola e noci</span><b>12</b></li>
+                <li><span>Gnocchetti al ragù di carne</span><b>12</b></li>
+                <li><span>Tagliatelle al ragù di carne</span><b>13</b></li>
+                <li><span>Tagliatelle al ragù bianco</span><b>13</b></li>
+              </ul>
+            </div>
+            <div class="fullmenu__group">
+              <h3>Secondi</h3>
+              <ul>
+                <li><span>Tagliata di bovino con sale nero</span><b>17</b></li>
+                <li><span>Tartare di fassona piemontese</span><b>20</b></li>
+                <li><span>Carpaccio di bue affumicato</span><b>15</b></li>
+                <li><span>Cotechino in salsa verde</span><b>12</b></li>
+                <li><span>Guanciale di maiale arrosto con cipolline borettane</span><b>18</b></li>
+                <li><span>Tagliata di pollo su letto d'insalata</span><b>12</b></li>
+                <li><span>Polpettine al sugo di pomodoro secco</span><b>14</b></li>
+                <li><span>Whiteburger di cotechino, salsa verde e cipolle caramellate</span><b>13</b></li>
+                <li><span>Blackburger con tartare di fassona, cipolla e aceto balsamico</span><b>16</b></li>
+              </ul>
+            </div>
+            <div class="fullmenu__group">
+              <h3>Vellutate e contorni</h3>
+              <ul>
+                <li><span>Vellutata con prodotti di stagione</span><b>14</b></li>
+                <li><span>Carpaccio di zucchine con pinoli tostati</span><b>8</b></li>
+                <li><span>Contorno "La Scaramuccia"</span><b>10</b></li>
+                <li><span>Cipolline borettane in agrodolce</span><b>5</b></li>
+                <li><span>Verdure grigliate</span><b>6</b></li>
+                <li><span>Insalata mista</span><b>6</b></li>
+                <li><span>Insalata verde</span><b>4</b></li>
+                <li><span>Patate fritte</span><b>6</b></li>
+              </ul>
+            </div>
+          </div>
+          <p class="fullmenu__note">Menu degustazione "La terra tra le mani" € 50 a persona · Dolci della casa · Prezzi in euro, il menu può variare con le stagioni.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ DOVE SIAMO + ORARI (affiancati) ============ -->
+    <section class="section section--alt" id="dove">
+      <div class="container">
+        <p class="section__kicker">Vieni a trovarci</p>
+        <h2 class="section__title">Dove siamo</h2>
+
+        <div class="visit">
+          <div class="visit__map">
+            <iframe
+              title="Mappa: La Scaramuccia, Via Canale 126, Veggia"
+              src="https://maps.google.com/maps?q=La%20Scaramuccia%2C%20Via%20Canale%20126%2C%2042013%20Veggia%20RE&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+          <div class="visit__info">
+            <h3>Orari</h3>
+            <table class="hours">
+              <tr><th>Lunedì</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+              <tr class="hours__closed"><th>Martedì</th><td>Chiuso</td></tr>
+              <tr><th>Mercoledì</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+              <tr><th>Giovedì</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+              <tr><th>Venerdì</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+              <tr><th>Sabato</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+              <tr><th>Domenica</th><td>11:00 – 14:30<br>17:00 – 23:00</td></tr>
+            </table>
+
+            <address class="address">
+              Via Canale, 126<br>
+              42013 Veggia di Casalgrande (RE)<br>
+              <a href="tel:+393319452588">331 945 2588</a>
+            </address>
+            <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&destination=La%20Scaramuccia%2C%20Via%20Canale%20126%2C%2042013%20Veggia%20RE" target="_blank" rel="noopener">Indicazioni stradali</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>La Scaramuccia</strong> · Via Canale 126, Veggia (RE) · <a href="tel:+393319452588">331 945 2588</a></p>
+    <p class="footer__small">© <span id="year"></span> La Scaramuccia</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
